@@ -11,35 +11,29 @@ import {
   SafeAreaProvider,
   useSafeAreaInsets,
 } from 'react-native-safe-area-context';
+import Login from './components/login';
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
+import { NavigationContainer, NavigationIndependentTree } from '@react-navigation/native';
+import Intropage from './components/intro';
+import Home from './components/homes';
+import Loading from './loading';
+import Signup from './components/signup';
+import SecondIntro from "./components/doctorside/intropage"
+import Doctorsignin from "./components/doctorside/doctorssignin"
 
-function App() {
-  const isDarkMode = useColorScheme() === 'dark';
-
+let Stack=createNativeStackNavigator()
+export default function App() {
   return (
-    <SafeAreaProvider>
-      <StatusBar barStyle={isDarkMode ? 'light-content' : 'dark-content'} />
-      <AppContent />
-    </SafeAreaProvider>
-  );
+<NavigationContainer>
+  <Stack.Navigator screenOptions={{headerShown:false}}>
+  <Stack.Screen name="intro" component={Intropage}></Stack.Screen>
+    <Stack.Screen name="secndintro" component={SecondIntro}></Stack.Screen>
+     <Stack.Screen name="dsignin" component={Doctorsignin}></Stack.Screen>
+    <Stack.Screen  name="login" component={Login} ></Stack.Screen>
+    <Stack.Screen name='signup' component={Signup}></Stack.Screen>
+    <Stack.Screen name='loading' component={Loading}></Stack.Screen>
+  <Stack.Screen  name="home" component={Home} options={{headerShown:false}}></Stack.Screen>
+  </Stack.Navigator>
+  </NavigationContainer>
+  )
 }
-
-function AppContent() {
-  const safeAreaInsets = useSafeAreaInsets();
-
-  return (
-    <View style={styles.container}>
-      <NewAppScreen
-        templateFileName="App.tsx"
-        safeAreaInsets={safeAreaInsets}
-      />
-    </View>
-  );
-}
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-  },
-});
-
-export default App;
